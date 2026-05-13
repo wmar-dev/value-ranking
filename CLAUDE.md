@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Minimal Python/Flask web application containerized with Docker Compose. The app serves on port 8000.
+Flask web app for ranking personal values via head-to-head comparisons, using Elo and Bradley-Terry scoring. Containerized with Docker Compose, serves on port 8000.
 
 ## Commands
 
@@ -25,17 +25,21 @@ cd app
 uv run app.py
 ```
 
-To run with Flask's debug mode (auto-reload + debugger):
-
-```bash
-cd app
-./run_debug.sh
-```
-
 ## Architecture
-
-Single-file Flask app ([app/app.py](app/app.py)) with no database or external services.
 
 - `compose.yaml` — defines the `web` service, builds from `app/` using the `builder` stage, maps port 8000
 - `app/Dockerfile` — multi-stage: `builder` (production) installs deps and runs the app; `dev-envs` extends builder with git and a vscode user for Dev Containers
-- `app/requirements.txt` — only `flask`
+- `app/app.py` — Flask routes: `/` (matchup), `/vote` (POST, records result), `/leaderboard`
+- `app/init_db.py` — creates SQLite schema and seeds `items` from `data/values.txt`
+- `app/query_db.py` — loads items and matches from SQLite into pandas DataFrames
+- `app/ranking/ranking.py` — `elo_rankings()` and `bradley_terry_rankings()` functions
+- `app/ranking/eloranker.py` — Elo rating implementation
+- `app/ranking/bradleyterryranker.py` — Bradley-Terry model (iterative MLE)
+- `app/data/rankings.db` — SQLite database (gitignored, created at runtime)
+- `app/data/values.txt` — source list of values, one per line
+
+## Key behaviours
+
+- Matchup selection: filters to Elo-close items, then uses Thompson sampling (Beta distribution) to prioritise items with fewer matches
+- Leaderboard sorts by Bradley-Terry score; unranked items (no matches) receive the minimum ranked score
+- Matchup result is cached with `flask_caching`; cache is invalidated on each vote

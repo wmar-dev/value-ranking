@@ -1,57 +1,54 @@
-## Compose sample application
-### Python/Flask application
+# Values Ranking
 
-Project structure:
+A Flask web app for ranking personal values via head-to-head comparisons, using Elo and Bradley-Terry scoring.
+
+Values list from [Brené Brown's Dare to Lead](https://brenebrown.com/resources/dare-to-lead-list-of-values/).
+
+## Project structure
+
 ```
 .
 ├── compose.yaml
-├── app
+└── app/
     ├── Dockerfile
     ├── requirements.txt
-    └── app.py
-
+    ├── app.py
+    ├── init_db.py
+    ├── query_db.py
+    ├── data/
+    │   └── values.txt
+    ├── ranking/
+    │   ├── ranking.py
+    │   ├── eloranker.py
+    │   └── bradleyterryranker.py
+    └── templates/
+        ├── base.html
+        ├── index.html
+        ├── leaderboard.html
+        └── macros.jinja
 ```
 
-[_compose.yaml_](compose.yaml)
-```
-services: 
-  web: 
-    build:
-     context: app
-     target: builder
-    ports: 
-      - '8000:8000'
+## Run with Docker Compose
+
+```bash
+docker compose up -d        # build and start (detached)
+docker compose down         # stop and remove containers
+docker compose logs web     # view logs
 ```
 
-## Deploy with docker compose
+The app will be available at `http://localhost:8000`.
 
-```
-$ docker compose up -d
-[+] Building 1.1s (16/16) FINISHED
- => [internal] load build definition from Dockerfile                                                                                                                                                                                       0.0s
-    ...                                                                                                                                         0.0s
- => => naming to docker.io/library/flask_web                                                                                                                                                                                               0.0s
-[+] Running 2/2
- ⠿ Network flask_default  Created                                                                                                                                                                                                          0.0s
- ⠿ Container flask-web-1  Started
+## Run locally (without Docker)
+
+```bash
+cd app
+uv run app.py
 ```
 
-## Expected result
+## How it works
 
-Listing containers must show one container running and the port mapping as below:
-```
-$ docker compose ps
-NAME                COMMAND             SERVICE             STATUS              PORTS
-flask-web-1         "python3 app.py"    web                 running             0.0.0.0:8000->8000/tcp
-```
+- `/` — presents two values side by side; clicking Vote submits a POST to `/vote`
+- `/vote` — records the winner/loser pair in SQLite and redirects back to `/`
+- `/leaderboard` — shows all values ranked by Bradley-Terry score, with Elo and win/loss counts
 
-After the application starts, navigate to `http://localhost:8000` in your web browser or run:
-```
-$ curl localhost:8000
-Hello World!
-```
-
-Stop and remove the containers
-```
-$ docker compose down
-```
+Matchup selection uses Elo ratings to find closely matched pairs, then samples from a Beta distribution to prioritise items with fewer matches (Thompson sampling). Scores are recomputed from the full match history on each leaderboard load.

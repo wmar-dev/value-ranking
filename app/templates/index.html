@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from 'macros.jinja' import render_item %}
+{% block content %}
+<table style="width:100%">
+<tr>
+	<td style="width:50%; vertical-align:top;">{{ render_item(item1) }}</td>
+	<td style="width:50%; vertical-align:top;">{{ render_item(item2) }}</td>
+</tr>
+<tr>
+	<td>
+		<form method="post" action="/vote">
+			<input type="hidden" name="winner_id" value="{{ item1.id }}">
+			<input type="hidden" name="loser_id" value="{{ item2.id }}">
+			<button type="submit" class="vote">Vote</button>
+		</form>
+	</td>
+	<td>
+		<form method="post" action="/vote">
+			<input type="hidden" name="winner_id" value="{{ item2.id }}">
+			<input type="hidden" name="loser_id" value="{{ item1.id }}">
+			<button type="submit" class="vote">Vote</button>
+		</form>
+	</td>
+</tr>
+</table>
+{% endblock %}

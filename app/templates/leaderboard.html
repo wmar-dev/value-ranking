@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<p>{{ item_count }} items &bull; {{ match_count }} matches &bull; {{ unranked_count }} unranked</p>
+
+{{ ranking_table | safe }}
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script type="text/javascript" src="//cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<script>
+$(document).ready( function () {
+        $('table.dataframe').DataTable({
+                "pageLength": 100,
+                "order": [[2, "desc"]],
+        })
+});
+</script>
+
+{% endblock %}
+
