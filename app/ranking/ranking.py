@@ -1,10 +1,9 @@
-from collections import Counter
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import pandas as pd
 
-from ranking.eloranker import EloRanker
 from ranking.bradleyterryranker import apply_bradley_terry_model
+from ranking.eloranker import EloRanker
 
 
 def elo_rankings(items_df, df):

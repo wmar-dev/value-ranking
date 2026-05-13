@@ -1,3 +1,6 @@
+[tool.ruff.lint.isort]
+known-local-folder = ["init_db", "query_db", "ranking"]
+
 [project]
 name = "app"
 version = "0.1.0"

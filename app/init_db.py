@@ -1,5 +1,5 @@
-import sqlite3
 import os
+import sqlite3
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "data", "rankings.db")
 VALUES_PATH = os.path.join(os.path.dirname(__file__), "data", "values.txt")

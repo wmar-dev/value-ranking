@@ -1,19 +1,14 @@
 import math
 import sqlite3
-from flask import Flask, render_template
-from flask import url_for
-from flask import redirect
-from flask import request
-from flask_caching import Cache
 
-from ranking.ranking import elo_rankings, bradley_terry_rankings
-
-
-from numpy.random import beta
 import pandas as pd
+from flask import Flask, redirect, render_template, request, url_for
+from flask_caching import Cache
+from numpy.random import beta
 
-from init_db import init_db, DB_PATH
+from init_db import DB_PATH, init_db
 from query_db import query_db
+from ranking.ranking import bradley_terry_rankings, elo_rankings
 
 CONFIG = {
     "CACHE_TYPE": "simple",
