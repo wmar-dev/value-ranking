@@ -42,8 +42,10 @@ The app will be available at `http://localhost:8000`.
 
 ```bash
 cd app
-uv run app.py
+./run_debug.sh
 ```
+
+This runs Flask with debug mode enabled (auto-reload + debugger).
 
 ## How it works
 
