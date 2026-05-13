@@ -14,7 +14,7 @@ def apply_bradley_terry_model(ids, W, iterations=100):
             numerator = 0
             denominator = 0
             for jdx in ids:
-                if jdx == idx: # normalization
+                if jdx == idx:  # normalization
                     Wself = 1
                     numerator += Wself * p[jdx] / (p[idx] + p[jdx])
                     denominator += Wself / (p[idx] + p[jdx])
@@ -26,7 +26,7 @@ def apply_bradley_terry_model(ids, W, iterations=100):
                     denominator = 1
             p_p[idx] = numerator / denominator
 
-        c = np.pow(reduce(mul, p_p.values()), 1.0/len(p_p))
-        p = {idx: v/c for idx, v in p_p.items()}
+        c = np.pow(reduce(mul, p_p.values()), 1.0 / len(p_p))
+        p = {idx: v / c for idx, v in p_p.items()}
 
     return p

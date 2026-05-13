@@ -8,8 +8,8 @@ DB = DB_PATH
 
 def query_db():
     with sqlite3.connect(DB) as conn:
-        sql = 'SELECT id, name FROM items'
+        sql = "SELECT id, name FROM items"
         items_df = pd.read_sql(sql, conn)
-        sql = 'SELECT * FROM matches'
+        sql = "SELECT * FROM matches"
         df = pd.read_sql(sql, conn)
     return items_df, df

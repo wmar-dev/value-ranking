@@ -23,7 +23,9 @@ def init_db():
         """)
         with open(VALUES_PATH) as f:
             values = [line.strip() for line in f if line.strip()]
-        cur.executemany("INSERT OR IGNORE INTO items (name) VALUES (?)", [(v,) for v in values])
+        cur.executemany(
+            "INSERT OR IGNORE INTO items (name) VALUES (?)", [(v,) for v in values]
+        )
 
         con.commit()
 
