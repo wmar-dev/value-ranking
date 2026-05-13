@@ -6,8 +6,7 @@ from flask import Flask, redirect, render_template, request, url_for
 from flask_caching import Cache
 from numpy.random import beta
 
-from init_db import DB_PATH, init_db
-from query_db import query_db
+from db import DB_PATH, init_db, query_db
 from ranking.ranking import bradley_terry_rankings, elo_rankings
 
 CONFIG = {

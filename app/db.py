@@ -1,6 +1,8 @@
 import os
 import sqlite3
 
+import pandas as pd
+
 DB_PATH = os.path.join(os.path.dirname(__file__), "data", "rankings.db")
 VALUES_PATH = os.path.join(os.path.dirname(__file__), "data", "values.txt")
 
@@ -26,8 +28,14 @@ def init_db():
         cur.executemany(
             "INSERT OR IGNORE INTO items (name) VALUES (?)", [(v,) for v in values]
         )
-
         con.commit()
+
+
+def query_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        items_df = pd.read_sql("SELECT id, name FROM items", conn)
+        match_df = pd.read_sql("SELECT * FROM matches", conn)
+    return items_df, match_df
 
 
 if __name__ == "__main__":

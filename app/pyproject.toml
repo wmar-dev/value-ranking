@@ -1,5 +1,5 @@
 [tool.ruff.lint.isort]
-known-local-folder = ["init_db", "query_db", "ranking"]
+known-local-folder = ["db", "ranking"]
 
 [project]
 name = "app"
