@@ -2,3 +2,4 @@ flask
 flask-caching
 numpy
 pandas
+python-dotenv

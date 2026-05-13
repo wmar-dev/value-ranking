@@ -1,10 +1,12 @@
 import os
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "data", "rankings.db")
-VALUES_PATH = os.path.join(os.path.dirname(__file__), "data", "values.txt")
+_here = Path(__file__).parent
+DB_PATH = Path(os.environ.get("DB_PATH", _here / "data" / "rankings.db"))
+VALUES_PATH = Path(os.environ.get("VALUES_PATH", _here / "data" / "values.txt"))
 
 
 def init_db():

@@ -2,6 +2,9 @@ import math
 import sqlite3
 
 import pandas as pd
+from dotenv import load_dotenv
+
+load_dotenv()
 from flask import Flask, redirect, render_template, request, url_for
 from flask_caching import Cache
 from numpy.random import beta
