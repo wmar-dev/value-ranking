@@ -22,7 +22,7 @@ The app will be available at `http://localhost:8000`.
 
 ```bash
 cd app
-uv run app.py
+bash run_debug.sh   # runs with FLASK_DEBUG=1
 ```
 
 ## Architecture
@@ -30,11 +30,12 @@ uv run app.py
 - `compose.yaml` — defines the `web` service, builds from `app/` using the `builder` stage, maps port 8000
 - `app/Dockerfile` — multi-stage: `builder` (production) installs deps and runs the app; `dev-envs` extends builder with git and a vscode user for Dev Containers
 - `app/app.py` — Flask routes: `/` (matchup), `/vote` (POST, records result), `/leaderboard`
-- `app/init_db.py` — creates SQLite schema and seeds `items` from `data/values.txt`
-- `app/query_db.py` — loads items and matches from SQLite into pandas DataFrames
+- `app/db.py` — `init_db()` creates SQLite schema and seeds `items` from `data/values.txt`; `query_db()` loads items and matches into pandas DataFrames
 - `app/ranking/ranking.py` — `elo_rankings()` and `bradley_terry_rankings()` functions
 - `app/ranking/eloranker.py` — Elo rating implementation
 - `app/ranking/bradleyterryranker.py` — Bradley-Terry model (iterative MLE)
+- `app/templates/` — Jinja2 templates: `base.html`, `index.html` (matchup), `leaderboard.html`, `macros.jinja`
+- `app/static/ranking.css` — stylesheet
 - `app/data/rankings.db` — SQLite database (gitignored, created at runtime)
 - `app/data/values.txt` — source list of values, one per line
 
