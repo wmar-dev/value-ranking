@@ -1,0 +1,158 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f7f7f5;
+    color: #1a1a1a;
+    min-height: 100vh;
+}
+
+/* Nav */
+nav {
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 52px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+
+/* Page wrapper */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+}
+
+/* Matchup */
+.matchup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.matchup-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    transition: box-shadow 0.15s;
+}
+
+.matchup-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+.matchup-card .value-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #aaa;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+/* Vote button */
+button.vote {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.65rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+button.vote:hover { background: #333; }
+button.vote:active { transform: scale(0.97); }
+
+/* Leaderboard */
+.stats {
+    font-size: 0.875rem;
+    color: #777;
+    margin-bottom: 1.25rem;
+}
+
+.stats span { margin-right: 1.25rem; }
+
+table.dataframe {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    font-size: 0.9rem;
+}
+
+table.dataframe thead th {
+    background: #f0f0ee;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+table.dataframe tbody tr:nth-child(even) { background: #fafaf9; }
+
+table.dataframe tbody td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid #f0f0ee;
+}
+
+table.dataframe tbody tr:last-child td { border-bottom: none; }
+
+/* DataTables overrides */
+.dataTables_wrapper { font-size: 0.875rem; color: #555; }
+.dataTables_filter input {
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    margin-left: 0.4rem;
+    outline: none;
+}
+.dataTables_filter input:focus { border-color: #aaa; }
+.dataTables_length select {
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 0.2rem 0.4rem;
+}
+.dataTables_paginate .paginate_button {
+    padding: 0.2rem 0.6rem !important;
+    border-radius: 5px !important;
+    border: none !important;
+}
+.dataTables_paginate .paginate_button.current {
+    background: #1a1a1a !important;
+    color: #fff !important;
+}

@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Values Ranking</title>
     <link rel="stylesheet" href="/static/ranking.css">
     <link rel="stylesheet" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
 </head>
 <body>
 <nav>
- <ol style="list-style-type: none; padding-left: 0; float:left">
-    <li style="display: inline-block;"><a href="/">Home</a></li>
-    <li style="display: inline-block;"><a href="/leaderboard">Leaderboard</a></li>
-</ol>	
-<div style="clear:both"></div>
+    <a href="/">Vote</a>
+    <a href="/leaderboard">Leaderboard</a>
 </nav>
-{% block content %}
-{% endblock %}
+<main>
+{% block content %}{% endblock %}
+</main>
 </body>
 </html>
