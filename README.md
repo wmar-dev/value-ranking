@@ -12,15 +12,17 @@ Values list from [Brené Brown's Dare to Lead](https://brenebrown.com/resources/
 └── app/
     ├── Dockerfile
     ├── requirements.txt
+    ├── pyproject.toml
     ├── app.py
-    ├── init_db.py
-    ├── query_db.py
+    ├── db.py
     ├── data/
     │   └── values.txt
     ├── ranking/
     │   ├── ranking.py
     │   ├── eloranker.py
     │   └── bradleyterryranker.py
+    ├── static/
+    │   └── ranking.css
     └── templates/
         ├── base.html
         ├── index.html
